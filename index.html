@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>A THOUSAND WAVES | LUMO × DEEP</title>
+<style>
+:root{--ink:#071426;--deep:#0b2038;--blue:#173c5d;--mist:#dce9f5;--gold:#f2d49a;--muted:#a9bfd2;--glass:rgba(7,20,38,.78)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--mist);font-family:Georgia,serif;overflow-x:hidden}button{font:inherit;cursor:pointer}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hero{height:100svh;min-height:650px;position:relative;overflow:hidden;background:linear-gradient(#071426 0%,#102b48 58%,#071426 100%)}
+.moon{position:absolute;right:13%;top:10%;width:clamp(65px,10vw,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf0,#e5dfc9 58%,#a9bdcf);box-shadow:0 0 35px #e5e2d488,0 0 120px #dcecff33;animation:moonGlow 5s ease-in-out infinite alternate}
+@keyframes moonGlow{to{box-shadow:0 0 55px #e5e2d4aa,0 0 150px #dcecff55}}
+.hero-copy{position:absolute;z-index:6;top:15%;left:0;width:100%;text-align:center;padding:0 18px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(42px,9vw,94px);line-height:.98;letter-spacing:.075em;font-weight:400;margin:20px 0 12px;text-shadow:0 0 38px #9cc9f355}.subtitle{font:11px Arial,sans-serif;letter-spacing:.38em;color:#c3d5e5}.hero-copy p{font:14px/1.7 Arial,sans-serif;color:#c0d0df;max-width:520px;margin:22px auto}.btn{border:1px solid #e0c58c;border-radius:40px;padding:13px 24px;background:linear-gradient(130deg,#f4dfb6,#b89b69);color:#13263a;text-transform:uppercase;letter-spacing:.13em;font:10px Arial,sans-serif;box-shadow:0 8px 30px #0005;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px #e8cc9144}.btn.ghost{background:#071a2acc;color:#e1eaf2;border-color:#9cb2c8}
+.sea{position:absolute;z-index:1;left:-10%;bottom:-5%;width:120%;height:42%;border-radius:48% 52% 0 0/12% 15% 0 0;background:linear-gradient(#1a4669,#0b2844 48%,#061426);box-shadow:0 -15px 60px #8bc5e522;animation:seaFloat 7s ease-in-out infinite alternate}
+@keyframes seaFloat{to{transform:translateY(13px) scaleX(1.02)}}
+.ripple{position:absolute;z-index:2;left:-20%;width:140%;height:10%;border-top:2px solid #d5e9f455;border-radius:50%;animation:ripple 9s linear infinite}.r1{bottom:26%}.r2{bottom:15%;animation-duration:13s;opacity:.5}.r3{bottom:8%;animation-duration:16s;opacity:.3}@keyframes ripple{to{transform:translateX(14%) translateY(8px)}}
+.boat-scene{position:absolute;z-index:4;bottom:17%;left:50%;width:min(470px,90vw);height:280px;transform:translateX(-50%);animation:boatRock 4s ease-in-out infinite}
+@keyframes boatRock{0%,100%{transform:translate(-50%,0) rotate(-1deg)}50%{transform:translate(-50%,-13px) rotate(1.3deg)}}
+.hull{position:absolute;bottom:10px;left:4%;width:92%;height:70px;background:repeating-linear-gradient(0deg,#543d39 0 8px,#805b46 9px 13px);clip-path:polygon(0 0,100% 0,84% 76%,72% 100%,24% 100%,10% 76%);border-bottom:4px solid #d6b47d;filter:drop-shadow(0 14px 13px #000a)}
+.mast{position:absolute;bottom:73px;left:50%;width:5px;height:175px;background:linear-gradient(90deg,#765c49,#e1c99d,#765c49)}
+.sail{position:absolute;bottom:91px;left:calc(50% + 5px);width:145px;height:150px;background:linear-gradient(125deg,#fff8e7,#bdcbd4);clip-path:polygon(0 0,100% 12%,0 100%);transform-origin:left center;animation:sailMove 3.8s ease-in-out infinite alternate;filter:drop-shadow(5px 7px 8px #0005)}
+.sail:after{content:"";position:absolute;inset:12% 10% 10% 7%;border-left:1px solid #7b8e9d66}
+@keyframes sailMove{to{transform:skewY(-5deg) scaleX(.94)}}
+.boat-name{position:absolute;bottom:24px;left:0;width:100%;text-align:center;font:10px Arial,sans-serif;letter-spacing:.4em;color:#f7dfb5}
+.people{position:absolute;z-index:5;bottom:27%;left:50%;transform:translateX(-50%);display:flex;gap:68px;align-items:flex-end}
+.person{position:relative;width:56px;height:135px;animation:personBob 3s ease-in-out infinite}.person.deep{animation-delay:-1.5s}
+@keyframes personBob{50%{transform:translateY(-7px)}}
+.face{position:absolute;top:0;left:10px;width:38px;height:43px;border-radius:48% 48% 45% 45%;background:linear-gradient(130deg,#ffe0cb,#d79d86);border:1px solid #815f60;z-index:2}
+.hair{position:absolute;z-index:3;top:-8px;left:5px;width:48px;height:53px;background:#171a2b;border-radius:55% 55% 20% 20%;clip-path:polygon(8% 30%,18% 4%,70% 0,100% 24%,90% 63%,78% 43%,68% 75%,51% 43%,34% 78%,21% 48%,8% 80%);animation:hairMove 3s ease-in-out infinite alternate}
+.deep .hair{background:#20283a;clip-path:polygon(3% 32%,17% 3%,74% 0,100% 30%,84% 53%,91% 80%,67% 55%,55% 76%,39% 49%,17% 73%,12% 50%)}
+@keyframes hairMove{to{transform:skewX(-4deg) rotate(2deg)}}
+.eye{position:absolute;z-index:4;top:21px;left:19px;width:4px;height:5px;border-radius:50%;background:#27354b;box-shadow:13px 0 #27354b;animation:blink 5s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.torso{position:absolute;top:40px;left:4px;width:49px;height:74px;border-radius:16px 16px 5px 5px;background:linear-gradient(120deg,#536b88,#172e49);border:1px solid #9bb0c4}
+.deep .torso{background:linear-gradient(120deg,#667184,#202d43)}
+.person:before,.person:after{content:"";position:absolute;z-index:1;top:49px;width:12px;height:57px;border-radius:10px;background:#e0b19b;transform-origin:top;animation:armSwing 3s ease-in-out infinite}
+.person:before{left:-3px;transform:rotate(12deg)}.person:after{right:-3px;transform:rotate(-12deg)}
+@keyframes armSwing{50%{transform:rotate(25deg)}}
+.tag{position:absolute;z-index:5;top:68px;left:7px;width:43px;text-align:center;font:7px Arial,sans-serif;letter-spacing:1px;color:#ffe4ae}
+.fog{position:absolute;z-index:3;inset:40% -10% 10%;background:linear-gradient(90deg,transparent,#d6e6f011,transparent);filter:blur(20px);animation:fogMove 15s linear infinite}
+@keyframes fogMove{to{transform:translateX(25%)}}
+.scroll-hint{position:absolute;z-index:7;bottom:18px;left:0;width:100%;text-align:center;color:#b4c6d6;font:9px Arial,sans-serif;letter-spacing:.3em;animation:hint 2s infinite}@keyframes hint{50%{opacity:.4;transform:translateY(5px)}}
+.section{padding:85px 20px;background:linear-gradient(#071426,#0b2038)}.wrap{max-width:1100px;margin:auto}.section h2{font-size:clamp(30px,5vw,54px);font-weight:400;margin:12px 0}.lead{max-width:700px;color:#b9cadd;font:14px/1.85 Arial,sans-serif}
+.layout{display:grid;grid-template-columns:1fr;gap:22px;margin-top:32px}.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ch{border:1px solid #7d9bb333;border-radius:13px;background:linear-gradient(140deg,#102b48,#091a2d);padding:17px;text-align:left;color:#e1eaf2;min-height:125px;transition:.25s}.ch:hover,.ch.selected{border-color:#e7cd94;transform:translateY(-3px);box-shadow:0 8px 25px #0003}.ch small{font:9px Arial,sans-serif;letter-spacing:.2em;color:var(--gold)}.ch b{display:block;font-weight:400;font-size:18px;margin:10px 0 6px}.ch span{font:11px/1.5 Arial,sans-serif;color:#9fb4c8}
+.story{border:1px solid #d7bd8255;border-radius:18px;padding:25px;background:linear-gradient(145deg,#122e4b,#08182b);min-height:300px;position:relative;overflow:hidden}.story:before{content:"";position:absolute;width:220px;height:220px;right:-110px;top:-100px;border-radius:50%;background:#d4e8ff0c;box-shadow:0 0 70px #d5e6ff15}.story-no{font:9px Arial,sans-serif;letter-spacing:.25em;color:var(--gold)}.story h3{font-size:30px;font-weight:400;margin:13px 0}.story p{font:14px/1.9 Arial,sans-serif;color:#c1d0de;max-width:720px;min-height:100px}.quote{border-left:2px solid var(--gold);padding:10px 16px;margin:18px 0;color:#f0d9ac;font-style:italic;line-height:1.7}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.letter{display:none;background:#eee3ca;color:#40372e;padding:26px;border-radius:12px;margin-top:22px;font:16px/2 Georgia,serif;box-shadow:0 12px 35px #0006}.letter.open{display:block;animation:letterOpen 1s ease both}@keyframes letterOpen{from{opacity:0;transform:translateY(20px) rotateX(-8deg)}to{opacity:1;transform:none}}
+.final{display:none;text-align:center;color:var(--gold);font-size:clamp(25px,5vw,44px);margin:30px 0;text-shadow:0 0 25px #f1d59b66;animation:finalGlow 2s ease-in-out infinite alternate}@keyframes finalGlow{to{text-shadow:0 0 45px #f1d59baa}}
+.storm-layer{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;background:linear-gradient(#101a2dcc,#07142633);transition:opacity .7s}.storm-layer.active{opacity:1;animation:lightning 5s infinite}.storm-layer.active:after{content:"";position:absolute;top:0;left:58%;width:3px;height:42%;background:#eff9ff;filter:blur(2px);clip-path:polygon(40% 0,100% 0,50% 43%,100% 43%,0 100%,35% 51%,0 51%);opacity:0;animation:bolt 5s infinite}
+@keyframes lightning{0%,88%,100%{background:#101a2d55}90%{background:#e9f4ff88}92%{background:#101a2d88}95%{background:#dcecff55}}@keyframes bolt{0%,87%,100%{opacity:0}89%{opacity:1}91%{opacity:0}}
+.rain{position:fixed;inset:0;z-index:19;pointer-events:none;display:none;background-image:repeating-linear-gradient(105deg,transparent 0 18px,#c5dff522 19px 20px,transparent 21px 35px);animation:rainFall .25s linear infinite}.rain.active{display:block}@keyframes rainFall{to{background-position:0 35px}}
+footer{text-align:center;padding:35px 15px;color:#7890a8;font:9px Arial,sans-serif;letter-spacing:.22em}
+@media(min-width:850px){.layout{grid-template-columns:1.05fr .95fr}.chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.story{position:sticky;top:20px;height:max-content}.hero-copy{top:10%}}
+@media(max-width:480px){.hero{min-height:690px}.hero-copy{top:12%}.boat-scene{bottom:14%;transform:translateX(-50%) scale(.85)}.people{bottom:24%;gap:48px}.chapter-list{grid-template-columns:1fr 1fr}.ch{padding:13px;min-height:132px}.ch b{font-size:16px}.story{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="storm-layer" id="stormLayer"></div><div class="rain" id="rain"></div>
+<header class="hero">
+<canvas id="stars"></canvas><div class="moon"></div><div class="fog"></div>
+<div class="hero-copy">
+<div class="eyebrow">A cinematic anime story</div>
+<h1>A THOUSAND<br>WAVES</h1><div class="subtitle">LUMO × DEEP</div>
+<p>Two different minds. One little boat. Ten chapters about questions, courage, trust, and learning how to face the waves.</p>
+<button class="btn" onclick="document.getElementById('storyWorld').scrollIntoView({behavior:'smooth'})">Enter the story</button>
+</div>
+<div class="sea"></div><div class="ripple r1"></div><div class="ripple r2"></div><div class="ripple r3"></div>
+<div class="people">
+<div class="person lumo"><div class="hair"></div><div class="face"><i class="eye"></i></div><div class="torso"></div><div class="tag">LUMO</div></div>
+<div class="person deep"><div class="hair"></div><div class="face"><i class="eye"></i></div><div class="torso"></div><div class="tag">DEEP</div></div>
+</div>
+<div class="boat-scene"><div class="mast"></div><div class="sail"></div><div class="hull"></div><div class="boat-name">LUMO × DEEP</div></div>
+<div class="scroll-hint">SCROLL TO BEGIN YOUR JOURNEY ↓</div>
+</header>
+
+<main class="section" id="storyWorld">
+<div class="wrap">
+<div class="eyebrow">10 chapters · Interactive story</div>
+<h2>Every wave has a story.</h2>
+<p class="lead">Choose a chapter, follow the journey, and discover the answers hidden in the sea. The story moves forward one chapter at a time. The storm chapter activates the rain and lightning effects.</p>
+<div class="layout">
+<div class="chapter-list" id="chapterList"></div>
+<article class="story" aria-live="polite">
+<div class="story-no" id="chapterNo">CHAPTER 01 / 10</div>
+<h3 id="chapterTitle">The First Wave</h3>
+<p id="chapterText">The sea is quiet. A little boat waits beneath a sky full of stars.</p>
+<div class="quote" id="chapterQuote">“Every journey begins with a choice to take the first step.”</div>
+<div class="actions"><button class="btn" id="next">Next chapter</button><button class="btn ghost" id="stormToggle">Bring the storm</button></div>
+<div class="letter" id="teluguLetter">
+<strong>ప్రియమైన Deep,</strong>
+<p>ప్రతి ప్రయాణం ప్రశాంతమైన సముద్రంతోనే మొదలవ్వదు. కొన్నిసార్లు అలలు మనల్ని పరీక్షిస్తాయి. పడవను ఒకచోట కట్టిపెట్టడం దాని ఉద్దేశం కాదు; దాన్ని జాగ్రత్తగా నడిపిస్తూ, అవసరమైనప్పుడు ఆగి, మరమ్మతు చేసి, మళ్లీ ప్రయాణం కొనసాగించడం ముఖ్యం.</p>
+<p>నమ్మకం అంటే ఎప్పుడూ భయం లేకపోవడం కాదు. భయం వచ్చినప్పుడు కూడా మనం మాట్లాడుకోవడం, ఒకరినొకరు వినడం, మన బాధ్యతను మనం తీసుకోవడం. ఏ ప్రయాణమైనా ఇద్దరి ప్రయత్నం, గౌరవం, నిజాయితీతోనే బలపడుతుంది.</p>
+<p>తుఫాను పడవను దెబ్బతీయవచ్చు. అప్పుడు ఏమి జరిగిందో అర్థం చేసుకుని, అవసరమైన సహాయం తీసుకుని, దాన్ని బాగుచేసుకోవచ్చు. ప్రతి అల ఒకేలా ఉండదు; ప్రతి రోజూ కొత్తగా నేర్చుకునే అవకాశం ఉంటుంది.</p>
+<p>ఈ ప్రయాణంలో ప్రశాంతమైన రోజులు ఉండాలి, విశ్రాంతి ఉండాలి, మనిద్దరం మనలా ఎదగడానికి చోటు ఉండాలి. గమ్యం ఎంత ముఖ్యమో, మనం ప్రయాణించే విధానం కూడా అంతే ముఖ్యం.</p>
+<p>నీ ప్రశ్నలకు నా సమాధానం ఇదే: ప్రయాణాన్ని గౌరవించు, పడవను జాగ్రత్తగా చూసుకో, తుఫానును తక్కువగా అంచనా వేయకు, అవసరమైనప్పుడు మాట్లాడుకుని కలిసి నిర్ణయాలు తీసుకో.</p>
+<p>ఎప్పుడూ నిజాయితీగా, మృదువుగా, ధైర్యంగా ముందుకు సాగుదాం.</p>
+<p>— LUMO</p>
+</div>
+<div class="final" id="finalLine">I Love YOUUUU DEEEP ♡</div>
+</article>
+</div>
+</div>
+</main>
+<footer>A THOUSAND WAVES · LUMO × DEEP · CREATED WITH CARE · NO AUDIO</footer>
+<script>
+const data=[
+["The First Wave","The sea is quiet. A little wooden boat waits beneath a sky full of stars. Lumo steps aboard first, then Deep. Neither knows exactly what lies ahead. They do not need every answer before beginning; they only need to be honest about the journey they are choosing.","“Every journey begins with a choice to take the first step.”"],
+["Two Different Minds","As the boat glides forward, questions rise. Lumo and Deep do not always see things in the same way. They learn that a difference is not a wall. Listening, asking, and explaining can turn confusion into understanding.","“Understanding begins when we make room for another point of view.”"],
+["The Boat Is Made to Travel","Deep wonders whether the boat should stay locked at their shore. Lumo looks at the open sea. A boat needs a safe shore to return to, but its purpose is also to travel. A safe place is a choice—not a cage.","“A safe shore matters. So does the freedom to sail.”"],
+["If One Drifts Away","The wind carries the boat farther from the shore. Deep asks how it can return if someone leaves. Lumo answers that a return cannot be demanded or assumed. It takes clear communication, willingness, and effort from the people involved.","“A way back is built with honest words and mutual effort.”"],
+["A Thousand Waves","The clouds gather. Rain sweeps across the ocean and the boat rocks beneath the storm. Lumo and Deep steady themselves, speak clearly, and make careful choices. They do not pretend the waves are small; they face the moment one step at a time.","“Courage is not pretending the storm is easy.”"],
+["What If the Boat Breaks?","When the storm passes, the sail is torn and a plank needs attention. The boat is not treated as if nothing happened. They pause, inspect what needs repair, and decide what is safe. Sometimes help is needed; sometimes rest is the wisest next step.","“Repair takes patience. Rest is part of the journey.”"],
+["The Lighthouse","A lighthouse appears through the mist. It does not control the boat or choose its destination. It offers a point of light so the sailors can see more clearly and decide their next move with care.","“Guidance can show a light; the choice remains ours.”"],
+["Under the Shuktara","At night, Lumo and Deep look up at the same bright star. They talk about trust. Trust is not blind certainty, and it is not a promise that nothing difficult will happen. It grows through consistency, respect, and actions that match words.","“Trust grows when words and actions meet.”"],
+["A New Horizon","Morning touches the waves. The boat has marks from the storm, but it has also been cared for. Lumo and Deep understand that every journey needs preparation, honest conversations, boundaries, and room for each person to grow.","“A stronger journey makes space for two whole people.”"],
+["A Thousand Waves","At last, the boat reaches a quiet harbor. It was never a perfect journey, and that is what made its lessons real. There is no promise that the sea will always be calm—only a choice to meet each new day with honesty, respect, and care.","“The meaning is not in avoiding every wave, but in learning how to meet them.”"]
+];
+let active=0;const list=document.getElementById('chapterList');
+data.forEach((d,i)=>{let b=document.createElement('button');b.className='ch'+(i===0?' selected':'');b.innerHTML=`<small>CHAPTER ${String(i+1).padStart(2,'0')}</small><b>${d[0]}</b><span>${i===4?'The storm arrives.':i===9?'The final harbor.':'Open this part of the journey.'}</span>`;b.addEventListener('click',()=>show(i));list.appendChild(b)});
+function show(i){active=i;document.querySelectorAll('.ch').forEach((b,n)=>b.classList.toggle('selected',n===i));document.getElementById('chapterNo').textContent=`CHAPTER ${String(i+1).padStart(2,'0')} / 10`;document.getElementById('chapterTitle').textContent=data[i][0];document.getElementById('chapterText').textContent=data[i][1];document.getElementById('chapterQuote').textContent=data[i][2];document.getElementById('next').textContent=i===9?'Open Lumo’s letter':'Next chapter';document.getElementById('teluguLetter').classList.remove('open');document.getElementById('finalLine').style.display='none';if(i===4){storm(true)}else{storm(false)}}
+document.getElementById('next').onclick=()=>{if(active<9){show(active+1)}else{document.getElementById('teluguLetter').classList.add('open');document.getElementById('finalLine').style.display='block';document.getElementById('teluguLetter').scrollIntoView({behavior:'smooth',block:'center'})}};
+function storm(on){document.getElementById('stormLayer').classList.toggle('active',on);document.getElementById('rain').classList.toggle('active',on);document.getElementById('stormToggle').textContent=on?'Calm the sea':'Bring the storm'}
+document.getElementById('stormToggle').onclick=()=>storm(!document.getElementById('stormLayer').classList.contains('active'));
+
+// Twinkling anime-night starfield
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(180,Math.floor(innerWidth/4))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.72,r:Math.random()*1.4+.25,p:Math.random()*6.28}))}
+function paint(t){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){let a=.3+.55*(.5+.5*Math.sin(t*.001+s.p));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(229,240,255,${a})`;ctx.fill()}requestAnimationFrame(paint)}
+addEventListener('resize',resize);resize();requestAnimationFrame(paint);
+</script>
+</body></html>
